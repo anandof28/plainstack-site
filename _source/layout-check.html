@@ -1,0 +1,12 @@
+<meta name='robots' content='noindex'><title>Responsive layout checks</title><body><pre>Running</pre><script>
+const urls=["/404.html", "/", "/insights/", "/profile/", "/leadership/", "/about/", "/research/", "/responsibility/", "/contact/", "/collaboration/", "/engineering/", "/insights/local-inference/", "/insights/correction/", "/insights/beyond-the-screen/", "/research/physical-ai/", "/research/robotics/", "/research/embodiment/", "/research/edge/", "/research/method/", "/research/interaction/", "/research/areas/", "/research/ambient/", "/research/frontiers/"];(async()=>{let err=[],count=0,max=0;
+for(let url of urls){
+let f=document.createElement('iframe');f.height=900;f.src=url;document.body.append(f);await new Promise(r=>f.onload=r);let d=f.contentDocument;
+for(let w of [320,390,760,768,1001,1280,1440]){
+f.width=w;let width=d.documentElement.scrollWidth;if(width>w)err.push([url,w,width]);count++;
+if(w==390){let b=d.querySelector('button');b.click();if(!d.querySelector('nav').offsetWidth)err.push(url);b.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));if(d.querySelector('nav').offsetWidth)err.push(url+'esc')}
+}
+max=Math.max(max,f.contentWindow.performance.getEntriesByType('navigation')[0].duration);f.remove()
+}
+document.querySelector('pre').innerText=JSON.stringify({count,max,err})
+})()</script><iframe src='/' width='390' height='920'></iframe>

@@ -3,7 +3,7 @@ const urls=["/404.html", "/", "/insights/", "/profile/", "/leadership/", "/about
 for(let url of urls){
 let f=document.createElement('iframe');f.height=900;f.src=url;document.body.append(f);await new Promise(r=>f.onload=r);let d=f.contentDocument;
 for(let w of [320,390,760,768,1001,1280,1440]){
-f.width=w;let width=d.documentElement.scrollWidth;if(width>w)err.push([url,w,width]);count++;
+f.width=w;let width=d.documentElement.scrollWidth;if(!d.querySelector("main h1")||d.querySelectorAll("h1").length!==1||d.querySelector("img:not([alt])")||Array.from(d.images).some(i=>!i.naturalWidth)||!d.querySelector("title")||!d.querySelector("nav"))err.push(url+"markup");if(width>w)err.push([url,w,width]);count++;
 if(w==390){let b=d.querySelector('button');b.click();if(!d.querySelector('nav').offsetWidth)err.push(url);b.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));if(d.querySelector('nav').offsetWidth)err.push(url+'esc')}
 }
 max=Math.max(max,f.contentWindow.performance.getEntriesByType('navigation')[0].duration);f.remove()

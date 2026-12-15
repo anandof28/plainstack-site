@@ -7,3 +7,4 @@ h1,h2,h3,.foot,.flow,.row{overflow-wrap:anywhere}
 @media(min-width:1001px) and (max-width:1150px){nav{gap:16px}}
 @media(min-width:761px) and (max-width:925px){article h2{font-size:25px}.hero h1{font-size:41px}}
 @media(max-width:400px){.foot{grid-template-columns:1fr}.hero .tag{letter-spacing:.03em}}
+.hero h1{text-wrap:balance}.row i{transform:rotate(-35deg);text-align:center}.intro time{letter-spacing:.06em}

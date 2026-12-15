@@ -42,3 +42,33 @@ details p+p{margin-top:0}details a{color:var(--accent)}
 @media(max-width:760px){.stages,.method{grid-template-columns:1fr;gap:0}.system{padding:22px}.stages div:not(:last-child):after{display:none}.stages div+div{margin-top:18px;border-top:1px solid #c4d4c7;padding-top:18px}.stages h3,.method h3{margin:5px 0 9px}.system figcaption span{display:block}.method div{padding-block:19px}.lead{max-width:100%}}
 
 .band :focus-visible{outline-color:var(--lime)}.more:hover,details a:hover{color:#122522;text-decoration:underline}
+
+/* Physical intelligence diagram */
+.hero .machine{width:100%;max-width:640px;min-width:0}
+.machine svg{width:100%;height:auto;display:block}
+.machine .cap{margin:0 1%;letter-spacing:.05em}
+.motion-toggle:not([hidden]){display:inline-flex;align-items:center;padding:8px 10px;min-height:38px;font:600 12px Arial;color:#254939;background:#f2f6f2;border:1px solid #d1ded2;gap:7px;cursor:pointer}
+.motion-toggle:hover{background:#e6f3cf}
+.motion-toggle:before{content:"";height:10px;width:3px;border-inline:3px solid currentColor}
+.paused .motion-toggle:before{height:0;width:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+.machine .return-signal{stroke-dasharray:20 400;stroke-dashoffset:20}
+.machine.running .scanner{animation:sweep 6s linear infinite}
+.machine.running .rotor{animation:turn 6s ease-in-out infinite}
+.machine.running .phase{animation:highlight 6s linear infinite}
+.machine.running .phase1{animation-delay:-4s}
+.machine.running .phase2{animation-delay:-2s}
+.machine.running .processor{animation:compute 6s ease-in-out infinite}
+.machine.running .return-signal{animation:feedback 6s linear infinite}
+.machine.paused svg *{animation-play-state:paused!important}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@keyframes turn{0%,65%{transform:rotate(0deg)}87%,100%{transform:rotate(120deg)}}
+@keyframes highlight{0%,29%{fill:#baf326}34%,95%{fill:#e6efe7}100%{fill:#baf326}}
+@keyframes compute{0%,31%,65%,100%{fill:#345841}40%,56%{fill:#51753a;stroke:#baf326;stroke-width:4}}
+@keyframes feedback{0%,84%{stroke-dashoffset:20}100%{stroke-dashoffset:-420}}
+@media(prefers-reduced-motion:no-preference){
+ .hero>div>*{animation:enter .6s ease-out backwards}
+ .hero h1{animation-delay:.08s}.hero p{animation-delay:.16s}.hero .actions{animation-delay:.24s}
+ .machine{animation:enter .7s ease-out backwards}
+}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.hero .machine{max-width:480px}.machine .cap{font-size:10px}.motion-toggle:not([hidden]){font-size:11px;padding:7px}}

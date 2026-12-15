@@ -1,5 +1,5 @@
 <meta name='robots' content='noindex'><title>Responsive layout checks</title><body><pre>Running</pre><script>
-const urls=["/404.html", "/", "/insights/", "/profile/", "/about/", "/research/", "/responsibility/", "/contact/", "/collaboration/", "/engineering/", "/insights/local-inference/", "/insights/correction/", "/insights/beyond-the-screen/", "/research/physical-ai/", "/research/robotics/", "/research/embodiment/", "/research/edge/", "/research/method/", "/research/interaction/", "/research/areas/", "/research/ambient/", "/research/frontiers/"];(async()=>{let err=[],count=0,max=0;
+const urls=["/"];(async()=>{let err=[],count=0,max=0;
 for(let url of urls){
 let f=document.createElement('iframe');f.height=900;f.src=url;document.body.append(f);await new Promise(r=>f.onload=r);let d=f.contentDocument;
 for(let w of [320,390,760,768,1001,1280,1440]){

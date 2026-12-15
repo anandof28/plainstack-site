@@ -12,3 +12,9 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
+nav.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link) return;
+  if (nav.classList.contains('open')) menu.click();
+  document.querySelector(link.hash)?.focus({preventScroll:true});
+});

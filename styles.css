@@ -17,3 +17,26 @@ footer{margin:0;padding:26px 0;background:#f2f6f2;color:#122522;font-size:15px}
 footer .foot a{margin:0;text-decoration:underline}
 footer .foot a:hover{color:var(--blue)}
 @media(max-width:760px){footer .foot{display:flex;flex-direction:column;gap:10px}.hero figure{max-width:330px}}
+.lead{margin-top:24px;max-width:34ch}.tint{background:#f2f6f2}
+.engineering,.lab{padding-bottom:clamp(44px,5vw,78px)}
+.engineering .split,.lab .split{padding-bottom:36px}
+.stages,.method{display:grid;grid-template-columns:repeat(3,1fr);gap:6%}
+.system{padding:34px 4%;background:#f1f6fa}
+.system small,.method small{color:var(--blue)}
+.stages h3,.method h3{margin:12px 0;font-size:25px}
+.stages div{position:relative}
+.stages div:not(:last-child):after{content:'→';position:absolute;right:-12%;top:28px;color:var(--blue);font-size:30px}
+.system figcaption{margin-top:26px;padding-top:18px;border-top:1px solid #bfced6;font-size:16px}
+.system figcaption span{font-weight:bold;color:var(--blue);margin-right:14px}
+.method{grid-template-columns:repeat(4,1fr);gap:3%}
+.method div{border-top:2px solid #96d900;padding:15px 0}
+details{margin-top:28px;border-block:1px solid var(--line)}
+summary{cursor:pointer;font-size:18px;font-weight:bold;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:25px;color:var(--blue)}
+details[open] summary:after{content:'−'}
+details p,.split details p{max-width:78ch;font-size:17px;padding-bottom:18px}
+details p+p{margin-top:0}details a{color:var(--blue)}
+.band a:hover{color:white}
+@media(max-width:970px){.method{grid-template-columns:repeat(2,1fr);gap:16px 28px}.stages div:not(:last-child):after{right:-16%}}
+@media(max-width:760px){.stages,.method{grid-template-columns:1fr;gap:0}.system{padding:22px}.stages div:not(:last-child):after{display:none}.stages div+div{margin-top:18px;border-top:1px solid #bfced6;padding-top:18px}.stages h3,.method h3{margin:5px 0 9px}.system figcaption span{display:block}.method div{padding-block:19px}.lead{max-width:100%}}

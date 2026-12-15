@@ -18,3 +18,9 @@ nav.addEventListener('click', event => {
   if (nav.classList.contains('open')) menu.click();
   document.querySelector(link.hash)?.focus({preventScroll:true});
 });
+function showLinkedDetails() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
+}
+window.addEventListener('hashchange', showLinkedDetails);
+showLinkedDetails();

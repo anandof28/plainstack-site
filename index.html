@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plainstack | Intelligent Hardware, Robotics &amp; Edge AI</title><meta name="description" content="Plainstack is a hardware R&amp;D company in Chennai, India. We develop our own devices and explore robotics, edge AI, smart sensors and development boards."><link rel="canonical" href="https://plainstack.tech/">
 <meta property="og:title" content="Plainstack | Intelligent Hardware, Robotics &amp; Edge AI"><meta property="og:type" content="website"><meta property="og:description" content="Plainstack is a hardware R&amp;D company in Chennai, India. We develop our own devices and explore robotics, edge AI, smart sensors and development boards."><meta property="og:site_name" content="Plainstack"><meta property="og:url" content="https://plainstack.tech/"><meta property="og:image" content="https://plainstack.tech/assets/research.jpg"><meta property="og:image:alt" content="Plainstack — Research first. Products follow."><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=2"><link rel="stylesheet" href="/styles.css?v=rd4"><script defer src="/script.js?v=hero2"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=2"><link rel="stylesheet" href="/styles.css?v=vision1"><script defer src="/script.js?v=vision1"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "description": "Plainstack is a hardware R&D company in Chennai, India. We develop our own devices and explore robotics, edge AI, smart sensors and development boards.", "name": "Plainstack", "url": "https://plainstack.tech/", "logo": "https://plainstack.tech/assets/logo-mark.svg", "email": "talk@plainstack.tech", "address": {"@type": "PostalAddress", "addressLocality": "Chennai", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}}</script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="logo" href="#top" aria-label="Plainstack home"><img src="/assets/logo-mark.svg" alt="">plainstack<b>.</b></a><button aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav" aria-label="Main"><a href="#products">Products</a><a href="#research">Research</a><a href="#engineering">Engineering</a><a href="#lab">The Lab</a><a href="#applications">Applications</a><a href="#collaboration">Partnerships</a><a class="btn" href="#contact">Contact →</a></nav></div></header>
 <main id="main">
@@ -74,53 +74,40 @@
     <li><h3>Product engineering</h3><p>We bring the mechanism, electronics, firmware and companion software together. We check how the product behaves as the battery runs low, the network drops or a component wears out.</p></li>
     <li><h3>Production and commercialisation</h3><p>Before committing to a production run, we look for a manufacturing partner to review assembly, build a pilot batch and agree on quality checks. Cost, spare parts and support all factor into the decision to launch.</p></li>
   </ol></details></div>
-<a class="study-link wrap" href="#lab"><span class="num">Interactive study</span><strong>How long should a communication switch be held?</strong><span class="try">Try the simulation →</span></a>
 <section id="lab" class="lab" tabindex="-1" aria-labelledby="lab-title">
  <div class="wrap">
   <div class="split" id="approach">
-    <div><div class="tag">The lab · Accessible interfaces</div><h2 id="lab-title">One switch, one message</h2></div>
-    <div><p>A communication device cycles through phrases. When it reaches “I need a break”, the person presses a switch to select it. How long should they have to hold it?</p>
-    <p>A short hold can register an accidental touch. A longer hold can exclude someone who can only press briefly. Adjust the minimum hold time to see how many selections the device gets wrong.</p></div>
+    <div><div class="tag">The Lab · Computer vision</div><h2 id="lab-title">Where does the part end?</h2></div>
+    <div><p>A robot needs to locate a part on a workbench. To a camera, a scratch, a shadow and the rim of the part can all look like edges.</p>
+    <p>Try the sample, then photograph a washer on a plain surface. Adjust the threshold until you can see both rings of the washer. Does the shadow disappear first?</p></div>
   </div>
-  <div class="experiment" hidden>
-    <div class="console">
-      <div class="num">Assistive switch / Simulation</div>
-      <svg viewBox="0 0 310 174" aria-hidden="true" fill="none" stroke-linejoin="round">
-        <defs><pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#618378"/></pattern></defs>
-        <path fill="url(#grid)" d="M0 0h310v174H0z"/>
-        <g stroke="#e1f0e8" stroke-width="1.7" fill="#19352e">
-          <rect x="137" y="14" width="164" height="102" rx="10"/>
-          <rect x="146" y="23" width="146" height="74" rx="4" fill="#122522" stroke="#73998a"/>
-          <path d="M204 106h30M219 116v24q0 18-18 18h-66q-17 0-17-17"/>
-          <path d="M10 110v16a57 22 0 0 0 114 0v-16z"/>
-          <ellipse cx="67" cy="110" rx="57" ry="22"/>
-          <path d="M23 106v-12h88v12a44 17 0 0 1-88 0z" stroke="#baf326" fill="#477544"/>
-          <ellipse cx="67" cy="94" rx="44" ry="17" stroke="#baf326" fill="#2b503a"/>
-        </g>
-        <g stroke="#baf326" stroke-width="2"><path d="M67 39v25m-8-8 8 8 8-8M47 95h40"/></g>
-        <rect x="150" y="48" width="138" height="24" rx="4" fill="#baf326"/>
-        <g text-anchor="middle" font-size="12" fill="#dcece1"><text x="67" y="28" font-size="10" letter-spacing="1">PRESS</text><text x="219" y="40">Yes</text><text x="219" y="64" font-weight="bold" fill="#122522">I need a break</text><text x="219" y="88">No</text></g>
-      </svg>
-      <label for="threshold">Minimum hold time <output id="reading" for="threshold">300 ms</output></label>
-      <input id="threshold" type="range" min="0" max="1000" step="50" value="300" aria-describedby="model-note">
-      <div class="ends"><span>0 ms</span><span>1 second</span></div>
+  <div id="vision-bench" hidden>
+    <div class="views">
+      <figure><figcaption class="num">Input <span id="dimensions"></span></figcaption><canvas id="original" width="480" height="360" role="img" aria-label="Input image"></canvas></figure>
+      <figure><figcaption class="num">Detected edges <span id="coverage"></span></figcaption><canvas id="edges" width="480" height="360" role="img" aria-label="Edge map in lime on dark green"></canvas></figure>
     </div>
-    <div class="readings">
-      <div class="sample-head"><strong>24 simulated presses</strong><button type="button" id="reset-study">Reset</button></div>
-      <div class="plot" aria-hidden="true">
-        <div class="trace" id="accidental"></div><div class="trace" id="intentional"></div>
-        <div class="marker"></div>
+    <div class="bench-controls">
+      <div>
+        <label for="cutoff">Edge threshold <output for="cutoff" id="level">64</output></label>
+        <input id="cutoff" type="range" min="1" max="255" value="64" aria-describedby="scale-hint">
+        <div class="ends" id="scale-hint"><span>More detail</span><span>Stronger edges only</span></div>
       </div>
-      <div class="results" aria-live="polite" aria-atomic="true">
-        <div><strong id="unwanted"></strong><span>Unwanted selections</span><small>Accidental touches</small></div>
-        <div><strong id="misses"></strong><span>Missed selections</span><small>Intentional presses</small></div>
+      <div>
+        <div class="bench-actions">
+          <label class="btn">Choose photo<input type="file" id="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="local-note"></label>
+          <button id="restore" type="button">Reset sample</button>
+        </div>
+        <p id="local-note">Your photo stays in this browser. No upload.</p>
       </div>
-      <p id="model-note">Each bar shows how long a press lasted. The line marks the minimum hold time. Striped bars show errors.</p>
     </div>
+    <p role="status" id="bench-status"></p>
   </div>
-  <div class="finding"><h3>Did the device understand me?</h3><p>In this example, an accidental touch and a deliberate press both last 300 ms. Timing alone can’t tell them apart. What if the device let the person check the phrase and undo a selection before anyone else sees or hears it?</p></div>
-  <details><summary>How the simulation works</summary><p>The switch accepts a press that lasts at least as long as the selected hold time. The first group shows 12 accidental touches. The second shows 12 intentional presses. The counts and striped bars update together.</p><p id="samples"></p><p>These durations are invented for the simulation. They do not represent user trials or recommended settings.</p></details>
-  <details><summary>How we would test feedback with users</summary><p>We’d invite blind, Deaf, deafblind and nonspeaking people who use switches to choose how to review a phrase. Options could include private audio, large text or a refreshable braille display. A vibration could confirm that the switch registered a press.</p><p>We’d compare immediate selection with a review step. How often does the intended message get through? How many extra presses does it take, and can the person correct a mistake independently?</p></details>
+  <noscript>Enable JavaScript to run the image test in your browser.</noscript>
+  <div class="finding"><h3>Try changing the light</h3><p>Take a second photo with softer light. Keep the camera position and threshold the same. If the shadow fades and the rim stays visible, you’ve improved the result without changing the software.</p></div>
+  <details><summary>How the edge detector works</summary>
+    <p>The browser scales the image to fit within 640 × 480 pixels and converts it to greyscale. A Sobel filter measures how sharply brightness changes across each pixel’s neighbours. The slider sets the minimum strength for a pixel to appear in lime.</p>
+    <p>We divide the gradient magnitude by four and cap the result at 255. The percentage shows the share of interior pixels that meet the threshold. A high percentage can mean extra texture or noise. This test finds changes in brightness, so it can’t tell which edges belong to the part.</p>
+  </details>
   <details id="insights"><summary>Further reading from other research teams and product makers</summary>
     <p><a href="https://support.apple.com/en-gb/guide/iphone/iph5953d3c7a/27/ios/27">Apple · Braille Access</a><br>How a braille display can support reading, typing and spoken communication.</p>
     <p><a href="https://www.ri.cmu.edu/predicting-the-next-bite/">Carnegie Mellon Robotics Institute · Predicting the Next Bite</a><br>Researchers investigate how a feeding robot could recognise when a person is ready for another bite.</p>

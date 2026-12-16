@@ -26,46 +26,93 @@ window.addEventListener('hashchange', showLinkedDetails);
 showLinkedDetails();
 
 
-// Simulated press durations in milliseconds.
-function initStudy(panel) {
-  const accidental = [30,45,55,70,90,110,140,165,210,245,300,425];
-  const intentional = [130,195,240,300,350,390,425,490,560,650,810,940];
-  const slider = panel.querySelector('#threshold');
-  const reading = panel.querySelector('#reading');
-  const reset = panel.querySelector('#reset-study');
-  function drawTrace(id, samples, label) {
-    const row = panel.querySelector(id);
-    const title = document.createElement('span');
-    title.textContent = label;
-    row.appendChild(title);
-    return samples.map(duration => {
-      const bar = document.createElement('i');
-      bar.style.width = (duration / 10) + '%';
-      row.appendChild(bar);
-      return bar;
-    });
+// Sobel gradients on the interior of the downscaled image.
+function edgeStrength(rgba, w, h) {
+  const g = new Float32Array(w * h);
+  const values = new Uint8Array(w * h);
+  for (let i=0; i<g.length; ++i) {
+    g[i] = .299*rgba[4*i] + .587*rgba[4*i+1] + .114*rgba[4*i+2];
   }
-  const accidentalBars = drawTrace('#accidental', accidental, 'Accidental touches');
-  const intentionalBars = drawTrace('#intentional', intentional, 'Intentional presses');
-  function updateStudy() {
-    const limit = Number(slider.value);
-    reading.textContent = limit + ' ms';
-    slider.setAttribute('aria-valuetext', limit + ' milliseconds');
-    panel.style.setProperty('--threshold', (limit / 10) + '%');
-    accidentalBars.forEach((bar,i) => bar.classList.toggle('error',accidental[i] >= limit));
-    intentionalBars.forEach((bar,i) => bar.classList.toggle('error',intentional[i] < limit));
-    const count = bars => bars.filter(b => b.classList.contains('error')).length + ' / 12';
-    panel.querySelector('#unwanted').textContent = count(accidentalBars);
-    panel.querySelector('#misses').textContent = count(intentionalBars);
+  for (let y=1; y<h-1; ++y) {
+    for (let x=1; x<w-1; ++x) {
+      const i=y*w+x, a=i-w, b=i+w;
+      const dx = g[a+1]-g[a-1]+2*(g[i+1]-g[i-1])+g[b+1]-g[b-1];
+      const dy = g[b-1]-g[a-1]+2*(g[b]-g[a])+g[b+1]-g[a+1];
+      values[i] = Math.min(255, Math.round(Math.hypot(dx,dy)/4));
+    }
   }
-  document.querySelector('#samples').textContent = 'Accidental touches (ms) — ' + accidental.join(', ') + '. Intentional presses (ms) — ' + intentional.join(', ') + '.';
-  slider.addEventListener('input',updateStudy);
-  reset.addEventListener('click',() => {
-    slider.value = slider.defaultValue;
-    updateStudy();
-  });
-  updateStudy();
-  panel.hidden = false;
+  return values;
 }
-const study = document.querySelector('.experiment');
-if (study) initStudy(study);
+
+function initVision() {
+  const el = id => document.getElementById(id);
+  const input = el('original'), output = el('edges'), cutoff = el('cutoff');
+  const src = input.getContext('2d'), dest = output.getContext('2d');
+  const photo = el('photo'), status = el('bench-status');
+  let scores, frame, request = 0;
+  function draw() {
+    const threshold = Number(cutoff.value);
+    el('level').textContent = cutoff.value;
+    if (!scores) return;
+    const pixels = frame.data;
+    let hits = 0;
+    for (let i=0; i<scores.length; ++i) {
+      const on = scores[i] >= threshold;
+      if (on) ++hits;
+      pixels[4*i] = on ? 186 : 10;
+      pixels[4*i+1] = on ? 243 : 25;
+      pixels[4*i+2] = on ? 38 : 22;
+      pixels[4*i+3] = 255;
+    }
+    dest.putImageData(frame,0,0);
+    const percent = (100*hits/((frame.width-2)*(frame.height-2))).toFixed(1)+'%';
+    el('coverage').textContent = percent;
+    cutoff.setAttribute('aria-valuetext',threshold+' threshold, '+percent+' edge pixels');
+  }
+  async function loadImage(file) {
+    const id = ++request;
+    status.textContent = '';
+    if (file && (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size>20*1024*1024)) {
+      status.textContent = 'Choose a JPEG, PNG or WebP image up to 20 MB.';
+      return;
+    }
+    const url = file ? URL.createObjectURL(file) : '/assets/loop.webp';
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      if (id !== request) return;
+      const scale = Math.min(1,640/image.naturalWidth,480/image.naturalHeight);
+      const w = Math.round(scale*image.naturalWidth), h = Math.round(scale*image.naturalHeight);
+      if (w<3 || h<3) throw new Error('Image too narrow');
+      input.width = output.width = w;
+      input.height = output.height = h;
+      src.fillStyle = '#fff';
+      src.fillRect(0,0,w,h);
+      src.drawImage(image,0,0,w,h);
+      scores = edgeStrength(src.getImageData(0,0,w,h).data,w,h);
+      frame = dest.createImageData(w,h);
+      el('dimensions').textContent = w+' × '+h;
+      input.setAttribute('aria-label',file ? 'Your selected photo' : 'Plainstack loop sample');
+      draw();
+    } catch {
+      if (id === request) status.textContent = 'Couldn’t read this image. Try another photo or reset the sample.';
+    } finally {
+      if (file) URL.revokeObjectURL(url);
+    }
+  }
+  cutoff.addEventListener('input',draw);
+  photo.addEventListener('change',()=>{
+    const file = photo.files[0];
+    photo.value = '';
+    if (file) loadImage(file);
+  });
+  el('restore').addEventListener('click',()=>{
+    cutoff.value = cutoff.defaultValue;
+    draw();
+    loadImage();
+  });
+  el('vision-bench').hidden = false;
+  loadImage();
+}
+initVision();

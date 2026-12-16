@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plainstack | Physical AI and product engineering</title><meta name="description" content="Independent R&amp;D in Chennai, India. Plainstack explores how robotics, embedded systems and AI can improve tools and equipment across healthcare, agriculture, transport and other fields."><link rel="canonical" href="https://plainstack.tech/">
 <meta property="og:title" content="Plainstack | Physical AI and product engineering"><meta property="og:type" content="website"><meta property="og:description" content="Independent R&amp;D in Chennai, India. Plainstack explores how robotics, embedded systems and AI can improve tools and equipment across healthcare, agriculture, transport and other fields."><meta property="og:site_name" content="Plainstack"><meta property="og:url" content="https://plainstack.tech/"><meta property="og:image" content="https://plainstack.tech/assets/research.jpg"><meta property="og:image:alt" content="Plainstack — Research first. Products follow."><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/styles.css?v=sectorcards1"><script defer src="/script.js?v=motor1"></script>
+<link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/styles.css?v=access1"><script defer src="/script.js?v=access1"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Plainstack", "url": "https://plainstack.tech/", "logo": "https://plainstack.tech/assets/logo-mark.svg", "email": "talk@plainstack.tech", "address": {"@type": "PostalAddress", "addressLocality": "Chennai", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}}</script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="logo" href="#top" aria-label="Plainstack home"><img src="/assets/logo-mark.svg" alt="">plainstack<b>.</b></a><button aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav" aria-label="Main"><a href="#research">Research</a><a href="#engineering">Engineering</a><a href="#lab">The lab</a><a href="#applications">Applications</a><a href="#collaboration">Partnerships</a><a class="btn" href="#contact">Contact →</a></nav></div></header>
 <main id="main">
@@ -17,7 +17,7 @@
 <img src="/assets/loop.webp" width="1080" height="990" fetchpriority="high" alt="Three interwoven paths forming a continuous feedback loop">
 <figcaption class="cap"><span>Sense · Decide · Act</span><button type="button" class="motion-toggle" hidden>Pause animation</button></figcaption>
 </figure></div>
-<a class="study-link wrap" href="#lab"><span class="num">Interactive study</span><strong>When should motor vibration trigger an alert?</strong><span class="try">Try the simulation →</span></a>
+<a class="study-link wrap" href="#lab"><span class="num">Interactive study</span><strong>How can a station kiosk communicate a platform change?</strong><span class="try">Try the kiosk →</span></a>
 <section id="research" class="band" tabindex="-1" aria-labelledby="research-title">
   <div class="wrap split">
     <div>
@@ -55,46 +55,42 @@
 <section id="lab" class="lab" tabindex="-1" aria-labelledby="lab-title">
  <div class="wrap">
   <div class="split" id="approach">
-    <div><div class="tag">The lab · Design study 01</div><h2 id="lab-title">Motor vibration monitoring</h2></div>
-    <div><p>A pump motor starts vibrating more than usual. Has the load changed, or does the motor need attention? A maintenance team has to decide when a reading warrants an inspection.</p>
-    <p>Adjust the alert threshold. Set it too low and the team spends time inspecting healthy motors. Set it too high and faults go unnoticed.</p></div>
+    <div><div class="tag">The lab · Accessible interfaces</div><h2 id="lab-title">When the platform changes</h2></div>
+    <div><p>A passenger asks a station kiosk where to board. It says Platform 4. A minute later, the station reassigns the train to Platform 7. How does the passenger find out that the first answer is out of date?</p>
+    <p>A blind passenger may want to hear the update. A Deaf passenger may need to see what changed. A nonspeaking passenger should be able to ask a follow-up question without a microphone. One person may need several of these options.</p></div>
   </div>
-  <div class="experiment" hidden>
-    <div class="console">
-      <div class="num">Pump motor / Simulation</div>
-      <svg viewBox="0 0 310 174" aria-hidden="true" fill="none" stroke-linejoin="round">
-       <defs><pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#618378"/></pattern></defs>
-       <path fill="url(#grid)" d="M0 0h310v174H0z"/>
-       <g stroke="#eef8ee" stroke-width="1.7" fill="#19352e">
-        <path d="M14 153h282M65 134v12h-9v7h43v-7h-9v-12m101 0v12h-9v7h43v-7h-9v-12"/>
-        <path d="M235 87h58v19h-58zM248 87v19m13-19v19m8-19v19"/>
-        <path d="M65 52h136l17 10v68l-17 10H65l-17-10V62zM65 52v88m136-88v88"/>
-        <path d="M48 59H34q-15 0-15 15v44q0 15 15 15h14zM218 68h11l9 13v30l-9 13h-11z"/>
-        <path stroke="#87ad9e" d="M28 73v46m9-46v46M76 64h114M76 73h114M76 82h114M76 91h114M76 100h114M76 109h114M76 118h114M76 127h114"/>
-       </g>
-       <g stroke="#baf326" stroke-width="1.6"><path d="M196 52V39h14v13z" fill="#385731"/><path d="M203 39V20h-28M213 45h15l6-8 5 16 7-28 6 37 6-22 5 10 5-5h24"/></g>
-       <text x="169" y="24" text-anchor="end" fill="#d8f9ab" font-size="11" letter-spacing="1">VIBRATION SENSOR</text>
-      </svg>
-      <label for="threshold">Alert threshold <output id="reading" for="threshold">4.0 mm/s</output></label>
-      <input id="threshold" type="range" min="0" max="10" step="0.5" value="4" aria-describedby="model-note">
-      <div class="ends"><span>0 mm/s</span><span>10 mm/s</span></div>
+  <div class="kiosk" hidden>
+   <div class="k-controls">
+    <div class="num">Interactive study · Station kiosk</div>
+    <h3>Ask about your train</h3>
+    <p id="k-help">Select a question and press “Ask the kiosk”. Then simulate a platform change.</p>
+    <label for="question">Your question</label>
+    <select id="question" aria-describedby="k-help">
+      <option value="board">Where do I board?</option>
+      <option value="lift">Which lift should I take?</option>
+      <option value="change">Has my platform changed?</option>
+    </select>
+    <div class="k-buttons"><button id="ask" type="button">Ask the kiosk</button><button id="simulate" type="button" disabled>Simulate platform change</button></div>
+   </div>
+   <div class="k-display">
+    <div class="num">Simulated journey</div>
+    <div role="status" aria-atomic="true" id="k-status">
+     <div id="k-caption">Ready for your question</div>
+     <strong id="k-heading">Station information</strong>
+     <p id="k-message">Your answer will appear here. You can also have it read aloud.</p>
     </div>
-    <div class="readings">
-      <div class="sample-head"><strong>24 simulated readings</strong><button type="button" id="reset-study">Reset</button></div>
-      <div class="plot" aria-hidden="true">
-        <div class="trace" id="healthy"></div><div class="trace" id="faulty"></div>
-        <div class="marker"></div>
-      </div>
-      <div class="results" aria-live="polite" aria-atomic="true">
-        <div><strong id="false-alerts"></strong><span>False alerts</span><small>Healthy motors</small></div>
-        <div><strong id="misses"></strong><span>Missed faults</span><small>Faulty motors</small></div>
-      </div>
-      <p id="model-note">Each bar represents one simulated vibration reading. The line marks the alert threshold. Stripes show false alerts and missed faults.</p>
-    </div>
+    <div class="k-buttons"><button type="button" id="listen">Read aloud</button><button type="button" id="restart">Start over</button></div>
+    <p id="k-audio" role="status"></p>
+   </div>
   </div>
-  <div class="finding"><h3>What a single reading misses</h3><p>In this simulation, a healthy motor and a faulty one both register 4.5 mm/s. Moving the threshold changes which one we classify incorrectly. Our next experiment would compare each motor with its own vibration history at similar speeds and loads.</p></div>
-  <details><summary>How the simulation works</summary><p>Each bar shows the root mean square (RMS) vibration velocity in millimetres per second. We assigned 12 readings to healthy motors and 12 to motors with faults. A reading at or above the threshold triggers an alert.</p><p id="samples"></p><p>All readings are synthetic. The threshold is for this exercise only and should not be used to set equipment alarms.</p></details>
+  <div class="finding"><h3>What happens after you walk away?</h3><p>A kiosk can update its screen, but the passenger may already be halfway to the platform. We’d like to test a small tactile receiver that vibrates when an answer changes. A raised button could replay the update through an earpiece or bring it up in large text.</p></div>
+  <details><summary>How we would test the design</summary>
+    <p>We’d invite blind, Deaf, deafblind and nonspeaking travellers to shape the controls and choose how to receive updates. For someone who uses braille, we’d explore sending the new platform number to a refreshable braille display. A vibration alone only signals that something changed.</p>
+    <p>We’d ask travellers to find the new platform, repeat the message and correct a mistaken selection. We’d record missed changes, time to identify the new platform and how often someone needed help.</p>
+    <p>This web demonstration uses fictional platforms and scripted replies. It supports keyboard input and screen reader announcements. Read aloud uses browser speech where available. The handheld receiver is a research proposal.</p>
+  </details>
   <details id="insights"><summary>Further reading from other research teams and product makers</summary>
+    <p><a href="https://support.apple.com/en-gb/guide/iphone/iph5953d3c7a/27/ios/27">Apple · Braille Access</a><br>How a braille display can support reading, typing and spoken communication.</p>
     <p><a href="https://www.ri.cmu.edu/predicting-the-next-bite/">Carnegie Mellon Robotics Institute · Predicting the Next Bite</a><br>Researchers investigate how a feeding robot could recognise when a person is ready for another bite.</p>
     <p><a href="https://research.google/blog/project-guideline-enabling-those-with-low-vision-to-run-independently/">Google Research · Project Guideline</a><br>A phone camera tracks a painted line and audio cues help a runner follow the route.</p>
     <p><a href="https://www.dyson.com/discover/innovation/new-machines/v15-detect-launch">Dyson · V15 Detect</a><br>A sensor measures dust entering a vacuum cleaner so the machine can adjust suction as it moves across the floor.</p>

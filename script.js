@@ -40,46 +40,66 @@ if (machine) {
   reducedMotion.addEventListener('change', event => setPaused(event.matches));
 }
 
-// Synthetic RMS vibration velocities in mm/s.
-function initStudy(panel) {
-  const healthy = [0.8,1.1,1.5,1.7,2.1,2.3,2.6,3.2,3.7,4.1,4.5,5.2];
-  const faulty = [3.1,3.8,4.5,4.8,5.2,5.7,6.1,6.5,7.3,7.8,8.4,9.2];
-  const slider = panel.querySelector('#threshold');
-  const reading = panel.querySelector('#reading');
-  const reset = panel.querySelector('#reset-study');
-  function drawTrace(id, samples, label) {
-    const row = panel.querySelector(id);
-    const title = document.createElement('span');
-    title.textContent = label;
-    row.appendChild(title);
-    return samples.map(velocity => {
-      const bar = document.createElement('i');
-      bar.style.width = (velocity * 10) + '%';
-      row.appendChild(bar);
-      return bar;
-    });
+function setupKiosk(kiosk) {
+  const get = id => kiosk.querySelector('#' + id);
+  const question = get('question');
+  const change = get('simulate');
+  const listen = get('listen');
+  const speech = window.speechSynthesis;
+  let changed = false;
+  let playing;
+  function stop() {
+    if (playing) {
+      playing = null;
+      speech.cancel();
+    }
+    listen.textContent = 'Read aloud';
+    get('k-audio').textContent = '';
   }
-  const healthyBars = drawTrace('#healthy', healthy, 'Healthy motors');
-  const faultyBars = drawTrace('#faulty', faulty, 'Faulty motors');
-  function updateStudy() {
-    const limit = Number(slider.value);
-    reading.textContent = limit.toFixed(1) + ' mm/s';
-    slider.setAttribute('aria-valuetext', limit + ' millimetres per second');
-    panel.style.setProperty('--threshold', (limit * 10) + '%');
-    healthyBars.forEach((bar,i) => bar.classList.toggle('error',healthy[i] >= limit));
-    faultyBars.forEach((bar,i) => bar.classList.toggle('error',faulty[i] < limit));
-    const count = bars => bars.filter(b => b.classList.contains('error')).length + ' / 12';
-    panel.querySelector('#false-alerts').textContent = count(healthyBars);
-    panel.querySelector('#misses').textContent = count(faultyBars);
+  function display(caption,heading,message) {
+    stop();
+    get('k-caption').textContent = caption;
+    get('k-heading').textContent = heading;
+    get('k-message').textContent = message;
   }
-  document.querySelector('#samples').textContent = 'Healthy (mm/s) — ' + healthy.join(', ') + '. Faulty (mm/s) — ' + faulty.join(', ') + '.';
-  slider.addEventListener('input',updateStudy);
-  reset.addEventListener('click',() => {
-    slider.value = slider.defaultValue;
-    updateStudy();
-  });
-  updateStudy();
-  panel.hidden = false;
+  get('ask').onclick = () => {
+    const platform = changed ? '7' : '4';
+    const answer = {
+      board: 'Board your train at Platform ' + platform + '.',
+      lift: 'Take lift ' + (changed ? 'B' : 'A') + ' to Platform ' + platform + '.',
+      change: changed ? 'Yes. Your train moved from Platform 4 to Platform 7.' : 'No. Your train is still on Platform 4.'
+    };
+    display(question.selectedOptions[0].textContent,'Platform ' + platform,answer[question.value]);
+    change.disabled = changed;
+  };
+  change.onclick = () => {
+    changed = true;
+    display('Platform change','Platform 7','Your train has moved from Platform 4 to Platform 7. For step-free access, use lift B.');
+    question.focus();
+    change.disabled = true;
+  };
+  get('restart').onclick = () => {
+    changed = false;
+    change.disabled = true;
+    question.selectedIndex = 0;
+    display('Ready for your question','Station information','Your answer will appear here. You can also have it read aloud.');
+    question.focus();
+  };
+  listen.onclick = () => {
+    if (playing) return stop();
+    const unavailable = () => {
+      stop();
+      get('k-audio').textContent = 'Audio unavailable. The reply is available as text and to screen readers.';
+    };
+    if (!speech || !window.SpeechSynthesisUtterance) return unavailable();
+    const utterance = new SpeechSynthesisUtterance(get('k-caption').textContent + '. ' + get('k-message').textContent);
+    utterance.lang = 'en-IN';
+    playing = utterance;
+    listen.textContent = 'Stop audio';
+    utterance.onend = () => { if (playing === utterance) stop(); };
+    utterance.onerror = () => { if (playing === utterance) unavailable(); };
+    try { speech.speak(utterance); } catch { unavailable(); }
+  };
+  kiosk.hidden = false;
 }
-const study = document.querySelector('.experiment');
-if (study) initStudy(study);
+setupKiosk(document.querySelector('.kiosk'));

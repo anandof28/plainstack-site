@@ -24,3 +24,34 @@ function showLinkedDetails() {
 }
 window.addEventListener('hashchange', showLinkedDetails);
 showLinkedDetails();
+
+// The complete sequence is readable without JavaScript.
+const processList = document.getElementById('development');
+if (processList) {
+  const choices = document.createElement('div');
+  const panels = document.createElement('div');
+  choices.className = 'stage-choices';
+  choices.setAttribute('role', 'group');
+  choices.setAttribute('aria-label', 'Engineering stages');
+  panels.className = 'stage-panels';
+  panels.setAttribute('aria-live','polite');
+  const stages = Array.from(processList.children);
+  stages.forEach((stage, i) => {
+    const control = document.createElement('button');
+    const content = stage.querySelector('div');
+    control.type = 'button';
+    control.append(...stage.querySelector('h3').childNodes);
+    control.setAttribute('aria-controls', content.id);
+    control.setAttribute('aria-pressed', String(i === 0));
+    content.hidden = i !== 0;
+    choices.append(control);
+    panels.append(content);
+    control.addEventListener('click', () => {
+      Array.from(choices.children).forEach((item, j) => {
+        item.setAttribute('aria-pressed', String(i === j));
+        panels.children[j].hidden = i !== j;
+      });
+    });
+  });
+  processList.replaceChildren(choices, panels);
+}

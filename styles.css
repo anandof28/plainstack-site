@@ -165,8 +165,8 @@ details p+p{margin-top:0}details a{color:var(--accent)}
 .sectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .sectors>div{display:flex;flex-direction:column;align-items:start;padding:clamp(21px,2vw,30px);background:#fff;border:1px solid #d5e1d7;border-radius:16px;box-shadow:0 3px 7px #183a2905;min-width:0}
 .sectors>div:focus-within,.sectors>div:has(details[open]){border-color:#75967d}
-.sector-icon{display:grid;place-items:center;background:#e8f8c8;color:#214d36;width:52px;height:52px;border-radius:14px;margin-bottom:21px}
-.sector-icon svg{width:31px;height:31px}
+.sector-icon{display:block;color:#214d36;margin-bottom:17px}
+.sector-icon svg{display:block;width:38px;height:38px}
 .sectors h3{font-size:clamp(22px,1.8vw,26px);margin-bottom:12px;line-height:1.15}
 .sectors>div>p{margin-bottom:22px}
 .sectors details{border:none;border-top:1px solid var(--line);width:100%;margin-top:auto;align-self:start}
@@ -184,7 +184,7 @@ details p+p{margin-top:0}details a{color:var(--accent)}
 #applications .principles h3{margin:0;border:0;padding:0}
 .principles .more{display:inline-block;margin-top:20px}
 @media(max-width:1100px){.sectors{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.sectors{grid-template-columns:minmax(0,1fr);gap:16px}.sector-icon{width:46px;height:46px;margin-bottom:16px}.sectors summary{font-size:14px}}
+@media(max-width:650px){.sectors{grid-template-columns:minmax(0,1fr);gap:16px}.sector-icon{margin-bottom:14px}.sectors summary{font-size:14px}}
 #applications #philosophy{padding-bottom:0}
 #applications #share{margin-top:32px}
 #share ol{padding-left:1.4em;margin:18px 0 0;color:#43554f}

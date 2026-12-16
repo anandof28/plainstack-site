@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plainstack | Physical AI and product engineering</title><meta name="description" content="Independent R&amp;D in Chennai, India. Plainstack explores how robotics, embedded systems and AI can improve tools and equipment across healthcare, agriculture, transport and other fields."><link rel="canonical" href="https://plainstack.tech/">
 <meta property="og:title" content="Plainstack | Physical AI and product engineering"><meta property="og:type" content="website"><meta property="og:description" content="Independent R&amp;D in Chennai, India. Plainstack explores how robotics, embedded systems and AI can improve tools and equipment across healthcare, agriculture, transport and other fields."><meta property="og:site_name" content="Plainstack"><meta property="og:url" content="https://plainstack.tech/"><meta property="og:image" content="https://plainstack.tech/assets/research.jpg"><meta property="og:image:alt" content="Plainstack — Research first. Products follow."><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/styles.css?v=fields3"><script defer src="/script.js?v=motor1"></script>
+<link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/styles.css?v=approaches1"><script defer src="/script.js?v=motor1"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Plainstack", "url": "https://plainstack.tech/", "logo": "https://plainstack.tech/assets/logo-mark.svg", "email": "talk@plainstack.tech", "address": {"@type": "PostalAddress", "addressLocality": "Chennai", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}}</script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="logo" href="#top" aria-label="Plainstack home"><img src="/assets/logo-mark.svg" alt="">plainstack<b>.</b></a><button aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav" aria-label="Main"><a href="#research">Research</a><a href="#engineering">Engineering</a><a href="#lab">The lab</a><a href="#applications">Applications</a><a href="#collaboration">Partnerships</a><a class="btn" href="#contact">Contact →</a></nav></div></header>
 <main id="main">
@@ -106,21 +106,67 @@
   <div class="wrap" id="products">
     <div class="split">
       <div><div class="tag">Applications</div><h2 id="vision-title">Where could a better tool make a difference?</h2></div>
-      <p>A hospital ward and an irrigated field have something in common. Someone has to walk over and check that everything is ready. When could a sensor save that trip? Here are six questions we’d like to explore with people in different fields.</p>
+      <div><p>A nurse checking a supply trolley and a farmer walking to the last row of a field face a similar question. Can they trust what an instrument tells them, or do they need to see for themselves?</p>
+      <p>These are six questions we’d like to investigate with people who know the work firsthand.</p></div>
     </div>
     <div class="sectors">
-      <div><h3>Healthcare</h3><p>Could a nurse tell which equipment trolley is stocked and ready to use without opening every drawer?</p></div>
-      <div><h3>Defence</h3><p>Could a loading aid reduce the strain of moving heavy supply cases over uneven ground while letting one person steer and stop it?</p></div>
-      <div><h3>Education</h3><p>How could a student feel the difference between speed and torque as they change gears on a classroom model?</p></div>
-      <div><h3>Agriculture</h3><p>Could a farmer tell from the pump whether water has reached the last row, even without mobile coverage?</p></div>
-      <div><h3>Transport</h3><p>How could a passenger who cannot hear an announcement find out about a platform change in time to board?</p></div>
-      <div><h3>Communication</h3><p>Could someone with limited movement use a single switch to compose a message in their own language and correct it before it is spoken?</p></div>
+      <div>
+        <h3>Healthcare</h3>
+        <p>Could a nurse spot a missing supply in an emergency trolley before opening a drawer?</p>
+        <details id="approach-healthcare"><summary aria-label="Explore the engineering approach for healthcare">Explore the engineering approach</summary>
+          <p>A weight sensor could flag a change in a tray. But what if someone replaces an item with another of the same weight? We’d compare weight readings with optical checks of individual compartments and ask nurses which alerts would help during routine inventory checks. Staff would still verify readiness.</p>
+        </details>
+      </div>
+      <div>
+        <h3>Defence and field logistics</h3>
+        <p>Could one person move heavy supply cases across uneven ground with less effort and still control every turn and stop?</p>
+        <details id="approach-defence"><summary aria-label="Explore the engineering approach for defence and field logistics">Explore the engineering approach</summary>
+          <p>We’d compare a powered trolley with a hand trolley carrying the same load. On a slope, how much force does the operator need to steer, slow down and hold position? That would tell us whether assistance makes the load easier to control as well as easier to move.</p>
+        </details>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <p>Could students feel the trade-off between speed and torque as they change gears?</p>
+        <details id="approach-education"><summary aria-label="Explore the engineering approach for education">Explore the engineering approach</summary>
+          <p>Give students a hand crank, two gear ratios and a weight to lift. With each ratio, they could measure the force at the handle and count the turns needed to lift the weight the same distance. Then ask them to predict what a third ratio would feel like.</p>
+        </details>
+      </div>
+      <div>
+        <h3>Agriculture</h3>
+        <p>Could a farmer tell from the pump house when water reaches the last row, even without mobile coverage?</p>
+        <details id="approach-agriculture"><summary aria-label="Explore the engineering approach for agriculture">Explore the engineering approach</summary>
+          <p>A sensor at the far end of the field could send a short radio signal to the pump house. We’d test whether it can distinguish fresh irrigation from moisture left by rain, and how clearly the receiver shows when it last heard from the sensor.</p>
+        </details>
+      </div>
+      <div>
+        <h3>Public transport</h3>
+        <p>How could a passenger with hearing loss learn about a last-minute platform change without checking a phone?</p>
+        <details id="approach-transport"><summary aria-label="Explore the engineering approach for public transport">Explore the engineering approach</summary>
+          <p>A station display could briefly highlight the train number alongside both the old and new platforms. We’d compare that with a display showing only the new platform. Can passengers find the change in a crowd and choose the right route in time?</p>
+        </details>
+      </div>
+      <div>
+        <h3>Assistive communication</h3>
+        <p>Could someone with limited movement use one switch to write, review and speak a message in their own language?</p>
+        <details id="approach-communication"><summary aria-label="Explore the engineering approach for assistive communication">Explore the engineering approach</summary>
+          <p>A device could cycle through groups of characters, letting the writer select one with a switch. We’d compare a fixed layout with on-device word suggestions in scripts such as Tamil. How many presses does it take to compose a message, fix a mistake and confirm it before speech begins?</p>
+        </details>
+      </div>
     </div>
     <div class="split principles" id="philosophy">
       <h3>Who decides what to automate?</h3>
-      <div><p>The people doing the work should help decide. We want products to fit local languages, customs and routines. People should know what a device senses, what it remembers and how to take over.</p>
-      <p>We welcome questions from any field. Tell us about a task that slows you down, how often it happens and what a better outcome would look like.</p>
-      <a class="more" href="mailto:talk@plainstack.tech?subject=Field%20observation">Share a problem from your field →</a></div>
+      <div><p>The people doing the work should decide where a machine can help and which decisions they want to keep. A farmer may want a signal when water reaches the last row and still prefer to switch off the pump by hand.</p>
+      <p>We want our designs to respect local languages, customs and familiar routines. People should be able to tell what a device senses, what it stores and how to take control.</p></div>
+    </div>
+    <div class="split principles" id="share">
+      <h3>Share a problem from your field</h3>
+      <div><p>We welcome examples from any field. A few lines about one task are enough to start a conversation.</p>
+      <ol>
+        <li>What slows you down, and how do you work around it today?</li>
+        <li>How often does it happen? What makes it harder, such as noise, low light or a poor connection?</li>
+        <li>What would you like to be able to do differently?</li>
+      </ol>
+      <a class="more" href="mailto:talk@plainstack.tech?subject=Field%20observation">Email talk@plainstack.tech →</a></div>
     </div>
   </div>
 </section>

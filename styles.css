@@ -175,3 +175,14 @@ details p+p{margin-top:0}details a{color:var(--accent)}
 .principles .more{display:inline-block;margin-top:20px}
 @media(max-width:1050px){.sectors{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.sectors{grid-template-columns:1fr;gap:22px}.sectors h3{font-size:23px;margin-bottom:9px}}
+
+.sectors details{border:0;margin-top:12px}
+.sectors summary{justify-content:flex-start;gap:9px;font-size:15px;padding:8px 0;color:var(--accent)}
+.sectors summary:after{font-size:20px;line-height:1}
+.sectors summary:hover{text-decoration:underline;text-underline-offset:4px}
+.sectors details p{font-size:16px;padding:6px 0 0}
+#applications #philosophy{padding-bottom:0}
+#applications #share{margin-top:32px}
+#share ol{padding-left:1.4em;margin:18px 0 0;color:#43554f}
+#share li+li{margin-top:8px}
+#share li::marker{font-weight:bold;color:var(--accent)}

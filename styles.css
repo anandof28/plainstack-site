@@ -19,7 +19,7 @@ footer .foot a:hover{color:var(--accent)}
 @media(max-width:760px){footer .foot{display:flex;flex-direction:column;gap:10px}.hero figure{max-width:330px}}
 .lead{margin-top:24px;max-width:34ch}.tint{background:#f2f6f2}
 .engineering,.lab{padding-bottom:clamp(44px,5vw,78px)}
-.engineering .split,.lab .split{padding-bottom:36px}
+.engineering .split{padding-bottom:36px}.lab .split{padding-bottom:10px}
 .stages,.method{display:grid;grid-template-columns:repeat(3,1fr);gap:6%}
 .system{padding:34px 4%;background:#f2f6f2}
 .system small,.method small{color:var(--accent)}
@@ -39,7 +39,7 @@ details p,.split details p{max-width:78ch;font-size:17px;padding-bottom:18px}
 details p+p{margin-top:0}details a{color:var(--accent)}
 .band a:hover{color:white}
 @media(max-width:970px){.method{grid-template-columns:repeat(2,1fr);gap:16px 28px}.stages div:not(:last-child):after{right:-16%}}
-@media(max-width:760px){.stages,.method{grid-template-columns:1fr;gap:0}.system{padding:22px}.stages div:not(:last-child):after{display:none}.stages div+div{margin-top:18px;border-top:1px solid #c4d4c7;padding-top:18px}.stages h3,.method h3{margin:5px 0 9px}.system figcaption span{display:block}.method div{padding-block:19px}.lead{max-width:100%}}
+@media(max-width:760px){.stages,.method{grid-template-columns:1fr;gap:0}.system{padding:22px}.stages div:not(:last-child):after{display:none}.stages div+div{margin-top:18px;border-top:1px solid #c4d4c7;padding-top:18px}.stages h3,.method h3{margin:5px 0 9px}.method div{padding-block:19px}.lead{max-width:100%}}
 
 .band :focus-visible{outline-color:var(--lime)}.more:hover,details a:hover{color:#122522;text-decoration:underline}
 

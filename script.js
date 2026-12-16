@@ -39,3 +39,47 @@ if (machine) {
   control.addEventListener('click', () => setPaused(!machine.classList.contains('paused')));
   reducedMotion.addEventListener('change', event => setPaused(event.matches));
 }
+
+// Each duration represents one hypothetical movement, in milliseconds.
+function initStudy(panel) {
+  const soap = [50,100,125,150,200,225,250,300,350,400,450,600];
+  const water = [250,350,450,500,550,600,675,700,750,825,900,975];
+  const slider = panel.querySelector('#delay');
+  const duration = panel.querySelector('#duration');
+  const reset = panel.querySelector('#reset-study');
+  function drawTrace(id, samples, label) {
+    const row = panel.querySelector(id);
+    const title = document.createElement('span');
+    title.textContent = label;
+    row.appendChild(title);
+    return samples.map(ms => {
+      const bar = document.createElement('i');
+      bar.style.width = (ms / 10) + '%';
+      row.appendChild(bar);
+      return bar;
+    });
+  }
+  const reaches = drawTrace('#soap', soap, 'Reaching for soap');
+  const requests = drawTrace('#water', water, 'Asking for water');
+  function updateStudy() {
+    const wait = Number(slider.value);
+    duration.textContent = wait + ' ms';
+    slider.setAttribute('aria-valuetext', wait + ' milliseconds');
+    panel.style.setProperty('--threshold', (wait / 10) + '%');
+    reaches.forEach((bar,i) => bar.classList.toggle('error',soap[i] >= wait));
+    requests.forEach((bar,i) => bar.classList.toggle('error',water[i] < wait));
+    const count = bars => bars.filter(b => b.classList.contains('error')).length + ' / 12';
+    panel.querySelector('#starts').textContent = count(reaches);
+    panel.querySelector('#misses').textContent = count(requests);
+  }
+  document.querySelector('#samples').textContent = 'Soap (ms) — ' + soap.join(', ') + '. Water (ms) — ' + water.join(', ') + '.';
+  slider.addEventListener('input',updateStudy);
+  reset.addEventListener('click',() => {
+    slider.value = slider.defaultValue;
+    updateStudy();
+  });
+  updateStudy();
+  panel.hidden = false;
+}
+const study = document.querySelector('.experiment');
+if (study) initStudy(study);

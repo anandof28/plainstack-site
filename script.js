@@ -25,20 +25,6 @@ function showLinkedDetails() {
 window.addEventListener('hashchange', showLinkedDetails);
 showLinkedDetails();
 
-const machine = document.querySelector('.machine');
-if (machine) {
-  const control = machine.querySelector('.motion-toggle');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function setPaused(paused) {
-    machine.classList.toggle('paused', paused);
-    control.textContent = paused ? 'Play animation' : 'Pause animation';
-  }
-  setPaused(reducedMotion.matches);
-  machine.classList.add('running');
-  control.hidden = false;
-  control.addEventListener('click', () => setPaused(!machine.classList.contains('paused')));
-  reducedMotion.addEventListener('change', event => setPaused(event.matches));
-}
 
 // Simulated press durations in milliseconds.
 function initStudy(panel) {

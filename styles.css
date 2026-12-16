@@ -46,16 +46,11 @@ details p+p{margin-top:0}details a{color:var(--accent)}
 /* Feedback loop */
 .hero .machine{width:100%;max-width:640px;min-width:0}
 .machine img{transform-origin:50% 48%}
-.machine .cap{margin:0 1%;letter-spacing:.05em}
-.motion-toggle:not([hidden]){display:inline-flex;align-items:center;padding:8px 10px;min-height:38px;font:600 12px Arial;color:#254939;background:#f2f6f2;border:1px solid #d1ded2;gap:7px;cursor:pointer}
-.motion-toggle:hover{background:#e6f3cf}
-.motion-toggle:before{content:"";height:10px;width:3px;border-inline:3px solid currentColor}
-.paused .motion-toggle:before{height:0;width:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+.machine .cap{margin:0 1%;justify-content:center;letter-spacing:.05em}
 @media (prefers-reduced-motion: no-preference){
   html{scroll-behavior:smooth}
+  .machine img{animation:drift 8s ease-in-out infinite}
 }
-.machine.running img{animation:drift 8s ease-in-out infinite}
-.machine.paused img{animation-play-state:paused}
 @keyframes drift{
   0%,100%{transform:translateY(0) rotate(0)}
   35%{transform:translateY(-2.6%) rotate(3deg)}
@@ -67,7 +62,7 @@ details p+p{margin-top:0}details a{color:var(--accent)}
  .machine{animation:enter .7s ease-out backwards}
 }
 @keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media(max-width:760px){.hero .machine{max-width:480px}.machine .cap{font-size:10px}.motion-toggle:not([hidden]){font-size:11px;padding:7px}}
+@media(max-width:760px){.hero .machine{max-width:480px}.machine .cap{font-size:10px}}
 
 /* Product research and engineering */
 .hero h1{font-size:clamp(42px,4.85vw,74px)}

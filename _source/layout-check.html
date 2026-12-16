@@ -1,7 +1,7 @@
 <meta name='robots' content='noindex'><title>Responsive layout checks</title><body><pre>Running</pre><script>
-const urls=["/?review=study1"];(async()=>{let err=[],count=0,max=0;
+const urls=["/?review=fields2"];(async()=>{let err=[],count=0,max=0;
 for(let url of urls){
-let f=document.createElement('iframe');f.height=900;f.src=url;document.body.append(f);await new Promise(r=>f.onload=r);let d=f.contentDocument;if(!d.querySelector("#engineering"))err.push("engineering");d.querySelectorAll("details").forEach(el=>el.open=true);
+let f=document.createElement('iframe');f.height=900;f.src=url;document.body.append(f);await new Promise(r=>f.onload=r);let d=f.contentDocument;if(d.querySelectorAll('.fields h3').length!==6)err.push('fields');if(!d.querySelector("#engineering"))err.push("engineering");d.querySelectorAll("details").forEach(el=>el.open=true);
 const slider=d.querySelector('#delay');
 if(slider){
 for(let n=0;n<=1000;n+=50){
@@ -20,4 +20,4 @@ if(w==390){let b=d.querySelector('button');b.click();if(!d.querySelector('nav').
 max=Math.max(max,f.contentWindow.performance.getEntriesByType('navigation')[0].duration);f.remove()
 }
 document.querySelector('pre').innerText=JSON.stringify({count,max,err})
-})()</script><iframe src='/?review=study1' width='390' height='920'></iframe>
+})()</script><iframe src='/?review=fields2' width='390' height='920'></iframe>

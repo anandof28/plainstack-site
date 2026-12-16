@@ -83,3 +83,6 @@ details p+p{margin-top:0}details a{color:var(--accent)}
 #collaboration .focus .more{display:inline-block;margin-top:14px}
 #collaboration address{flex-direction:column;align-items:flex-start;gap:5px}
 #manufacturing,#sourcing{scroll-margin-top:24px}
+#philosophy h3{border-top:1px solid #c4d4c7;margin:28px 0 12px;padding-top:24px}
+#engineering .stages h3{line-height:1.15}
+@media(min-width:761px) and (max-width:1000px){#engineering .stages{grid-template-columns:1fr;gap:24px}#engineering .stages p{max-width:none}}

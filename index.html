@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plainstack | Intelligent Hardware, Robotics &amp; Edge AI</title><meta name="description" content="Plainstack is a hardware R&amp;D company in Chennai, India. We develop our own devices and explore robotics, edge AI, smart sensors and development boards."><link rel="canonical" href="https://plainstack.tech/">
 <meta property="og:title" content="Plainstack | Intelligent Hardware, Robotics &amp; Edge AI"><meta property="og:type" content="website"><meta property="og:description" content="Plainstack is a hardware R&amp;D company in Chennai, India. We develop our own devices and explore robotics, edge AI, smart sensors and development boards."><meta property="og:site_name" content="Plainstack"><meta property="og:url" content="https://plainstack.tech/"><meta property="og:image" content="https://plainstack.tech/assets/research.jpg"><meta property="og:image:alt" content="Plainstack — Research first. Products follow."><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=2"><link rel="stylesheet" href="/styles.css?v=vision1"><script defer src="/script.js?v=vision1"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2"><link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=2"><link rel="stylesheet" href="/styles.css?v=hardware5"><script defer src="/script.js?v=hardware5"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "description": "Plainstack is a hardware R&D company in Chennai, India. We develop our own devices and explore robotics, edge AI, smart sensors and development boards.", "name": "Plainstack", "url": "https://plainstack.tech/", "logo": "https://plainstack.tech/assets/logo-mark.svg", "email": "talk@plainstack.tech", "address": {"@type": "PostalAddress", "addressLocality": "Chennai", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}}</script></head>
-<body id="top"><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="logo" href="#top" aria-label="Plainstack home"><img src="/assets/logo-mark.svg" alt="">plainstack<b>.</b></a><button aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav" aria-label="Main"><a href="#products">Products</a><a href="#research">Research</a><a href="#engineering">Engineering</a><a href="#lab">The Lab</a><a href="#applications">Applications</a><a href="#collaboration">Partnerships</a><a class="btn" href="#contact">Contact →</a></nav></div></header>
+<body id="top"><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="logo" href="#top" aria-label="Plainstack home"><img src="/assets/logo-mark.svg" alt="">plainstack<b>.</b></a><button aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav" aria-label="Main"><a href="#products">Products</a><a href="#research">Research</a><a href="#engineering">Engineering</a><a href="#applications">Applications</a><a href="#collaboration">Partnerships</a><a class="btn" href="#contact">Contact →</a></nav></div></header>
 <main id="main">
 <div class="wrap hero">
   <div>
@@ -74,40 +74,7 @@
     <li><h3>Product engineering</h3><p>We bring the mechanism, electronics, firmware and companion software together. We check how the product behaves as the battery runs low, the network drops or a component wears out.</p></li>
     <li><h3>Production and commercialisation</h3><p>Before committing to a production run, we look for a manufacturing partner to review assembly, build a pilot batch and agree on quality checks. Cost, spare parts and support all factor into the decision to launch.</p></li>
   </ol></details></div>
-<section id="lab" class="lab" tabindex="-1" aria-labelledby="lab-title">
- <div class="wrap">
-  <div class="split" id="approach">
-    <div><div class="tag">The Lab · Computer vision</div><h2 id="lab-title">Where does the part end?</h2></div>
-    <div><p>A robot needs to locate a part on a workbench. To a camera, a scratch, a shadow and the rim of the part can all look like edges.</p>
-    <p>Try the sample, then photograph a washer on a plain surface. Adjust the threshold until you can see both rings of the washer. Does the shadow disappear first?</p></div>
-  </div>
-  <div id="vision-bench" hidden>
-    <div class="views">
-      <figure><figcaption class="num">Input <span id="dimensions"></span></figcaption><canvas id="original" width="480" height="360" role="img" aria-label="Input image"></canvas></figure>
-      <figure><figcaption class="num">Detected edges <span id="coverage"></span></figcaption><canvas id="edges" width="480" height="360" role="img" aria-label="Edge map in lime on dark green"></canvas></figure>
-    </div>
-    <div class="bench-controls">
-      <div>
-        <label for="cutoff">Edge threshold <output for="cutoff" id="level">64</output></label>
-        <input id="cutoff" type="range" min="1" max="255" value="64" aria-describedby="scale-hint">
-        <div class="ends" id="scale-hint"><span>More detail</span><span>Stronger edges only</span></div>
-      </div>
-      <div>
-        <div class="bench-actions">
-          <label class="btn">Choose photo<input type="file" id="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="local-note"></label>
-          <button id="restore" type="button">Reset sample</button>
-        </div>
-        <p id="local-note">Your photo stays in this browser. No upload.</p>
-      </div>
-    </div>
-    <p role="status" id="bench-status"></p>
-  </div>
-  <noscript>Enable JavaScript to run the image test in your browser.</noscript>
-  <div class="finding"><h3>Try changing the light</h3><p>Take a second photo with softer light. Keep the camera position and threshold the same. If the shadow fades and the rim stays visible, you’ve improved the result without changing the software.</p></div>
-  <details><summary>How the edge detector works</summary>
-    <p>The browser scales the image to fit within 640 × 480 pixels and converts it to greyscale. A Sobel filter measures how sharply brightness changes across each pixel’s neighbours. The slider sets the minimum strength for a pixel to appear in lime.</p>
-    <p>We divide the gradient magnitude by four and cap the result at 255. The percentage shows the share of interior pixels that meet the threshold. A high percentage can mean extra texture or noise. This test finds changes in brightness, so it can’t tell which edges belong to the part.</p>
-  </details>
+<div class="wrap">
   <details id="insights"><summary>Further reading from other research teams and product makers</summary>
     <p><a href="https://support.apple.com/en-gb/guide/iphone/iph5953d3c7a/27/ios/27">Apple · Braille Access</a><br>How a braille display can support reading, typing and spoken communication.</p>
     <p><a href="https://www.ri.cmu.edu/predicting-the-next-bite/">Carnegie Mellon Robotics Institute · Predicting the Next Bite</a><br>Researchers investigate how a feeding robot could recognise when a person is ready for another bite.</p>
@@ -115,8 +82,7 @@
     <p><a href="https://www.dyson.com/discover/innovation/new-machines/v15-detect-launch">Dyson · V15 Detect</a><br>A sensor measures dust entering a vacuum cleaner so the machine can adjust suction as it moves across the floor.</p>
     <p><a href="https://www.braingate.org/research-areas/assistive-communication/">BrainGate · Assistive Communication</a><br>Researchers study how people with severe paralysis could use neural signals to control a cursor and type.</p>
   </details>
- </div>
-</section>
+</div>
 <section id="applications" class="tint" tabindex="-1" aria-labelledby="vision-title">
   <div class="wrap">
     <div class="split">
@@ -223,7 +189,7 @@
       </section>
       <section>
         <h3>Research collaboration</h3>
-        <p>We welcome exchanges with researchers studying robotics, computer vision, embedded AI or accessible interfaces. If your work overlaps with a question in our lab, share a paper or an experiment we could learn from.</p>
+        <p>We welcome exchanges with researchers studying robotics, computer vision, embedded AI or accessible interfaces. If your work overlaps with our research, share a paper or an experiment we could learn from.</p>
         <a class="more" href="mailto:talk@plainstack.tech?subject=Research%20collaboration">Discuss research →</a>
       </section>
     </div>

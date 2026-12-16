@@ -1,5 +1,5 @@
 <meta name='robots' content='noindex'><title>Responsive layout checks</title><body><pre>Running</pre><script>
-const urls=["/?review=approaches1"];(async()=>{let err=[],count=0,max=0;
+const urls=["/?review=sectorcards1"];(async()=>{let err=[],count=0,max=0;
 for(let url of urls){
 let f=document.createElement('iframe');f.height=900;f.src=url;document.body.append(f);await new Promise(r=>f.onload=r);let d=f.contentDocument;
 const sections=d.querySelectorAll('.sectors details');
@@ -17,11 +17,23 @@ if(parseInt(d.querySelector('#false-alerts').textContent)!=expected||parseInt(d.
 d.querySelector('#reset-study').click();if(slider.value!='4')err.push('reset')
 }else err.push('missing study');
 for(let w of [320,360,390,430,600,760,768,820,950,1001,1024,1280,1440]){
-f.width=w;let width=d.documentElement.scrollWidth;
+f.width=w;
+if(d.querySelectorAll('.sector-icon svg').length!==6)err.push('icons');
+for(let mode of ['closed','mixed','open']){
+sections.forEach((el,i)=>el.open=mode==='open'||(mode==='mixed'&&i%2===0));
+const rows=new Map();
+for(let el of sections){
+const card=el.parentElement, y=card.offsetTop;
+if(rows.has(y)&&Math.abs(el.offsetTop-rows.get(y))>1)err.push([w,mode,'alignment']);
+rows.set(y,el.offsetTop);
+if(el.getBoundingClientRect().bottom>card.getBoundingClientRect().bottom+1)err.push([w,mode,'overflow']);
+}
+}
+let width=d.documentElement.scrollWidth;
 for(let el of d.querySelectorAll('p,h1,h2,h3,.console,.readings,.results,.trace,summary'))if(el.scrollWidth>el.clientWidth+2)err.push([w,el.tagName,el.textContent.slice(0,18)]);if(!d.querySelector("main h1")||d.querySelectorAll("h1").length!==1||d.querySelector("img:not([alt])")||Array.from(d.images).some(i=>!i.naturalWidth)||!d.querySelector("title")||!d.querySelector("nav"))err.push(url+"markup");if(width>w)err.push([url,w,width]);count++;
 if(w==390){let b=d.querySelector('button');b.click();if(!d.querySelector('nav').offsetWidth)err.push(url);b.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));if(d.querySelector('nav').offsetWidth)err.push(url+'esc')}
 }
 max=Math.max(max,f.contentWindow.performance.getEntriesByType('navigation')[0].duration);f.remove()
 }
 document.querySelector('pre').innerText=JSON.stringify({count,max,err})
-})()</script><iframe src='/?review=approaches1' width='390' height='920'></iframe>
+})()</script><iframe src='/?review=sectorcards1' width='390' height='920'></iframe>

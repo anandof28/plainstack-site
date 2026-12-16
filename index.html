@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plainstack | Physical AI and product engineering</title><meta name="description" content="Independent R&amp;D in Chennai, India. Plainstack explores how robotics, embedded systems and AI can improve tools and equipment across healthcare, agriculture, transport and other fields."><link rel="canonical" href="https://plainstack.tech/">
 <meta property="og:title" content="Plainstack | Physical AI and product engineering"><meta property="og:type" content="website"><meta property="og:description" content="Independent R&amp;D in Chennai, India. Plainstack explores how robotics, embedded systems and AI can improve tools and equipment across healthcare, agriculture, transport and other fields."><meta property="og:site_name" content="Plainstack"><meta property="og:url" content="https://plainstack.tech/"><meta property="og:image" content="https://plainstack.tech/assets/research.jpg"><meta property="og:image:alt" content="Plainstack — Research first. Products follow."><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/styles.css?v=fields3"><script defer src="/script.js?v=study1"></script>
+<link rel="icon" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/styles.css?v=fields3"><script defer src="/script.js?v=motor1"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Plainstack", "url": "https://plainstack.tech/", "logo": "https://plainstack.tech/assets/logo-mark.svg", "email": "talk@plainstack.tech", "address": {"@type": "PostalAddress", "addressLocality": "Chennai", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}}</script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="logo" href="#top" aria-label="Plainstack home"><img src="/assets/logo-mark.svg" alt="">plainstack<b>.</b></a><button aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav" aria-label="Main"><a href="#research">Research</a><a href="#engineering">Engineering</a><a href="#lab">The lab</a><a href="#applications">Applications</a><a href="#collaboration">Partnerships</a><a class="btn" href="#contact">Contact →</a></nav></div></header>
 <main id="main">
@@ -17,7 +17,7 @@
 <img src="/assets/loop.webp" width="1080" height="990" fetchpriority="high" alt="Three interwoven paths forming a continuous feedback loop">
 <figcaption class="cap"><span>Sense · Decide · Act</span><button type="button" class="motion-toggle" hidden>Pause animation</button></figcaption>
 </figure></div>
-<a class="study-link wrap" href="#lab"><span class="num">Interactive study</span><strong>When should a touchless tap turn on?</strong><span class="try">Try the simulation →</span></a>
+<a class="study-link wrap" href="#lab"><span class="num">Interactive study</span><strong>When should motor vibration trigger an alert?</strong><span class="try">Try the simulation →</span></a>
 <section id="research" class="band" tabindex="-1" aria-labelledby="research-title">
   <div class="wrap split">
     <div>
@@ -55,46 +55,45 @@
 <section id="lab" class="lab" tabindex="-1" aria-labelledby="lab-title">
  <div class="wrap">
   <div class="split" id="approach">
-    <div><div class="tag">The lab · Design study 01</div><h2 id="lab-title">Water or soap?</h2></div>
-    <div><p>You reach for the soap and the tap turns on. The sensor detected your hand. It couldn’t tell what you wanted. A short delay can prevent the water from starting by accident. Wait too long and someone who wants water has to try again.</p>
-    <p>In this example, the tap turns on when a hand stays in range for at least the selected time. Adjust the delay to see what changes.</p></div>
+    <div><div class="tag">The lab · Design study 01</div><h2 id="lab-title">Motor vibration monitoring</h2></div>
+    <div><p>A pump motor starts vibrating more than usual. Has the load changed, or does the motor need attention? A maintenance team has to decide when a reading warrants an inspection.</p>
+    <p>Adjust the alert threshold. Set it too low and the team spends time inspecting healthy motors. Set it too high and faults go unnoticed.</p></div>
   </div>
   <div class="experiment" hidden>
     <div class="console">
-      <div class="num">Touchless tap / Simulation</div>
+      <div class="num">Pump motor / Simulation</div>
       <svg viewBox="0 0 310 174" aria-hidden="true" fill="none" stroke-linejoin="round">
-       <defs>
-        <pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#618378"/></pattern>
-        <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#baf326" stop-opacity=".5"/><stop offset="1" stop-color="#baf326" stop-opacity=".02"/></linearGradient>
-       </defs>
+       <defs><pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#618378"/></pattern></defs>
        <path fill="url(#grid)" d="M0 0h310v174H0z"/>
-       <path fill="url(#beam)" d="M166 67h15l39 98h-92z"/>
-       <g stroke="#baf326" stroke-width="1.2" stroke-dasharray="3 4"><path d="M166 67l-38 98m53-98 39 98M174 67v98"/></g>
-       <g stroke="#eef8ee" stroke-width="2"><path fill="#213e35" d="M49 151V62a44 44 0 0 1 44-44h61a38 38 0 0 1 38 38v5h-35v-4a7 7 0 0 0-7-7H93a12 12 0 0 0-12 12v89z"/><path d="M41 158v-7h48v7M14 158h104l10 10h126l10-10h32M49 92h32M159 61v6h31v-6"/></g>
-       <path stroke="#73998a" d="M58 147V61a34 34 0 0 1 34-34h62a28 28 0 0 1 28 28"/>
-       <path stroke="#baf326" d="M179 65l38-32h73"/><circle cx="177" cy="65" r="3" fill="#baf326"/>
-       <text x="220" y="27" fill="#d8f9ab" font-size="11" letter-spacing="1">SENSOR</text>
-       <g stroke="#f2f8ef" stroke-width="1.7" fill="#19352e"><path d="M304 108l-39 1-31-14q-8-4-16-2l-29 6q-7 3-4 8l-29 3q-13 3-5 10l15 2q-2 6 6 7l16 3q4 5 11 5l36 1 24-6 45 5"/><path d="M185 107l28-2m-47 17 36-3m-14 13 20-2"/></g>
+       <g stroke="#eef8ee" stroke-width="1.7" fill="#19352e">
+        <path d="M14 153h282M65 134v12h-9v7h43v-7h-9v-12m101 0v12h-9v7h43v-7h-9v-12"/>
+        <path d="M235 87h58v19h-58zM248 87v19m13-19v19m8-19v19"/>
+        <path d="M65 52h136l17 10v68l-17 10H65l-17-10V62zM65 52v88m136-88v88"/>
+        <path d="M48 59H34q-15 0-15 15v44q0 15 15 15h14zM218 68h11l9 13v30l-9 13h-11z"/>
+        <path stroke="#87ad9e" d="M28 73v46m9-46v46M76 64h114M76 73h114M76 82h114M76 91h114M76 100h114M76 109h114M76 118h114M76 127h114"/>
+       </g>
+       <g stroke="#baf326" stroke-width="1.6"><path d="M196 52V39h14v13z" fill="#385731"/><path d="M203 39V20h-28M213 45h15l6-8 5 16 7-28 6 37 6-22 5 10 5-5h24"/></g>
+       <text x="169" y="24" text-anchor="end" fill="#d8f9ab" font-size="11" letter-spacing="1">VIBRATION SENSOR</text>
       </svg>
-      <label for="delay">Activation delay <output id="duration" for="delay">400 ms</output></label>
-      <input id="delay" type="range" min="0" max="1000" step="50" value="400" aria-describedby="model-note">
-      <div class="ends"><span>Immediate</span><span>1 second</span></div>
+      <label for="threshold">Alert threshold <output id="reading" for="threshold">4.0 mm/s</output></label>
+      <input id="threshold" type="range" min="0" max="10" step="0.5" value="4" aria-describedby="model-note">
+      <div class="ends"><span>0 mm/s</span><span>10 mm/s</span></div>
     </div>
     <div class="readings">
-      <div class="sample-head"><strong>24 simulated movements</strong><button type="button" id="reset-study">Reset</button></div>
+      <div class="sample-head"><strong>24 simulated readings</strong><button type="button" id="reset-study">Reset</button></div>
       <div class="plot" aria-hidden="true">
-        <div class="trace" id="soap"></div><div class="trace" id="water"></div>
+        <div class="trace" id="healthy"></div><div class="trace" id="faulty"></div>
         <div class="marker"></div>
       </div>
       <div class="results" aria-live="polite" aria-atomic="true">
-        <div><strong id="starts"></strong><span>Accidental starts</span><small>Reaching for soap</small></div>
-        <div><strong id="misses"></strong><span>Missed requests</span><small>Asking for water</small></div>
+        <div><strong id="false-alerts"></strong><span>False alerts</span><small>Healthy motors</small></div>
+        <div><strong id="misses"></strong><span>Missed faults</span><small>Faulty motors</small></div>
       </div>
-      <p id="model-note">Illustrative data only. Each bar shows how long one hand stayed in range. The vertical line marks the delay. Striped bars indicate errors.</p>
+      <p id="model-note">Each bar represents one simulated vibration reading. The line marks the alert threshold. Stripes show false alerts and missed faults.</p>
     </div>
   </div>
-  <div class="finding"><h3>The limit of a timing rule</h3><p>In this simulation, a 450 ms reach for soap lasts exactly as long as a 450 ms request for water. No timing rule can separate the two. Our next test would be to narrow the sensor’s field of view and compare the results before considering a more complex system.</p></div>
-  <details><summary>How the simulation works</summary><p>Each group contains 12 hypothetical movements, sorted by duration. A reach for soap at or above the delay counts as an accidental start. A request for water below it counts as a miss. A longer delay also makes every successful user wait longer.</p><p id="samples"></p><p>This is a design exercise. The durations are synthetic and provide no evidence about the performance of a real tap.</p></details>
+  <div class="finding"><h3>What a single reading misses</h3><p>In this simulation, a healthy motor and a faulty one both register 4.5 mm/s. Moving the threshold changes which one we classify incorrectly. Our next experiment would compare each motor with its own vibration history at similar speeds and loads.</p></div>
+  <details><summary>How the simulation works</summary><p>Each bar shows the root mean square (RMS) vibration velocity in millimetres per second. We assigned 12 readings to healthy motors and 12 to motors with faults. A reading at or above the threshold triggers an alert.</p><p id="samples"></p><p>All readings are synthetic. The threshold is for this exercise only and should not be used to set equipment alarms.</p></details>
   <details id="insights"><summary>Further reading from other research teams and product makers</summary>
     <p><a href="https://www.ri.cmu.edu/predicting-the-next-bite/">Carnegie Mellon Robotics Institute · Predicting the Next Bite</a><br>Researchers investigate how a feeding robot could recognise when a person is ready for another bite.</p>
     <p><a href="https://research.google/blog/project-guideline-enabling-those-with-low-vision-to-run-independently/">Google Research · Project Guideline</a><br>A phone camera tracks a painted line and audio cues help a runner follow the route.</p>

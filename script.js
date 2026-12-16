@@ -40,39 +40,39 @@ if (machine) {
   reducedMotion.addEventListener('change', event => setPaused(event.matches));
 }
 
-// Each duration represents one hypothetical movement, in milliseconds.
+// Synthetic RMS vibration velocities in mm/s.
 function initStudy(panel) {
-  const soap = [50,100,125,150,200,225,250,300,350,400,450,600];
-  const water = [250,350,450,500,550,600,675,700,750,825,900,975];
-  const slider = panel.querySelector('#delay');
-  const duration = panel.querySelector('#duration');
+  const healthy = [0.8,1.1,1.5,1.7,2.1,2.3,2.6,3.2,3.7,4.1,4.5,5.2];
+  const faulty = [3.1,3.8,4.5,4.8,5.2,5.7,6.1,6.5,7.3,7.8,8.4,9.2];
+  const slider = panel.querySelector('#threshold');
+  const reading = panel.querySelector('#reading');
   const reset = panel.querySelector('#reset-study');
   function drawTrace(id, samples, label) {
     const row = panel.querySelector(id);
     const title = document.createElement('span');
     title.textContent = label;
     row.appendChild(title);
-    return samples.map(ms => {
+    return samples.map(velocity => {
       const bar = document.createElement('i');
-      bar.style.width = (ms / 10) + '%';
+      bar.style.width = (velocity * 10) + '%';
       row.appendChild(bar);
       return bar;
     });
   }
-  const reaches = drawTrace('#soap', soap, 'Reaching for soap');
-  const requests = drawTrace('#water', water, 'Asking for water');
+  const healthyBars = drawTrace('#healthy', healthy, 'Healthy motors');
+  const faultyBars = drawTrace('#faulty', faulty, 'Faulty motors');
   function updateStudy() {
-    const wait = Number(slider.value);
-    duration.textContent = wait + ' ms';
-    slider.setAttribute('aria-valuetext', wait + ' milliseconds');
-    panel.style.setProperty('--threshold', (wait / 10) + '%');
-    reaches.forEach((bar,i) => bar.classList.toggle('error',soap[i] >= wait));
-    requests.forEach((bar,i) => bar.classList.toggle('error',water[i] < wait));
+    const limit = Number(slider.value);
+    reading.textContent = limit.toFixed(1) + ' mm/s';
+    slider.setAttribute('aria-valuetext', limit + ' millimetres per second');
+    panel.style.setProperty('--threshold', (limit * 10) + '%');
+    healthyBars.forEach((bar,i) => bar.classList.toggle('error',healthy[i] >= limit));
+    faultyBars.forEach((bar,i) => bar.classList.toggle('error',faulty[i] < limit));
     const count = bars => bars.filter(b => b.classList.contains('error')).length + ' / 12';
-    panel.querySelector('#starts').textContent = count(reaches);
-    panel.querySelector('#misses').textContent = count(requests);
+    panel.querySelector('#false-alerts').textContent = count(healthyBars);
+    panel.querySelector('#misses').textContent = count(faultyBars);
   }
-  document.querySelector('#samples').textContent = 'Soap (ms) — ' + soap.join(', ') + '. Water (ms) — ' + water.join(', ') + '.';
+  document.querySelector('#samples').textContent = 'Healthy (mm/s) — ' + healthy.join(', ') + '. Faulty (mm/s) — ' + faulty.join(', ') + '.';
   slider.addEventListener('input',updateStudy);
   reset.addEventListener('click',() => {
     slider.value = slider.defaultValue;

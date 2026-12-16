@@ -1,7 +1,10 @@
 <meta name='robots' content='noindex'><title>Responsive layout checks</title><body><pre>Running</pre><script>
-const urls=["/?review=press1"];(async()=>{let err=[],count=0,max=0;
+const urls=["/?review=rd4"];(async()=>{let err=[],count=0,max=0;
 for(let url of urls){
 let f=document.createElement('iframe');f.height=900;f.src=url;document.body.append(f);await new Promise(r=>f.onload=r);let d=f.contentDocument;
+if(d.querySelectorAll('#products li').length!==5||d.querySelectorAll('#engineering .stages h3').length!==4)err.push('R&D sections');
+for(let a of d.querySelectorAll('a[href^="#"]'))if(d.querySelectorAll(a.hash).length!==1)err.push(a.hash);
+
 const sections=d.querySelectorAll('.sectors details');
 if(sections.length!==6)err.push('approaches');
 for(let el of sections){let toggle=el.querySelector('summary');toggle.click();if(!el.open||!el.querySelector('p').offsetHeight)err.push(el.id);toggle.click();if(el.open)err.push('close '+el.id)}
@@ -16,7 +19,7 @@ if(parseInt(d.querySelector('#unwanted').textContent)!=expected||parseInt(d.quer
 }
 d.querySelector('#reset-study').click();if(slider.value!='300')err.push('reset')
 }else err.push('missing study');
-for(let w of [320,360,390,430,600,760,768,820,950,1001,1024,1280,1440]){
+for(let w of [320,360,390,430,600,760,768,820,950,1001,1024,1100,1151,1201,1280,1440]){
 f.width=w;
 if(d.querySelectorAll('.sector-icon svg').length!==6)err.push('icons');
 for(let mode of ['closed','mixed','open']){
@@ -36,4 +39,4 @@ if(w==390){let b=d.querySelector('button');b.click();if(!d.querySelector('nav').
 max=Math.max(max,f.contentWindow.performance.getEntriesByType('navigation')[0].duration);f.remove()
 }
 document.querySelector('pre').innerText=JSON.stringify({count,max,err})
-})()</script><iframe src='/?review=press1' width='390' height='920'></iframe>
+})()</script><iframe src='/?review=rd4' width='390' height='920'></iframe>

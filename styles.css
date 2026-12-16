@@ -192,3 +192,14 @@ details p+p{margin-top:0}details a{color:var(--accent)}
 #share li::marker{font-weight:bold;color:var(--accent)}
 
 #lab .console label{flex-wrap:wrap}#lab .results span{display:block;overflow-wrap:anywhere}
+
+@media(min-width:761px){#engineering .stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 6%}}
+@media(min-width:1001px) and (max-width:1200px){header nav{gap:14px;font-size:14px}header .wrap{gap:14px}}
+#products .more{display:inline-block;margin-top:22px}
+.product-steps{list-style:none;counter-reset:stage;margin:0;padding:0}
+.product-steps li{counter-increment:stage;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 20px}
+.product-steps li+li{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.product-steps li:before{content:counter(stage,decimal-leading-zero);font:700 16px/1.6 monospace;color:var(--accent);border-top:3px solid #94c147}
+.product-steps p{grid-column:2}
+#products .product-steps p{font-size:17px}
+@media(max-width:540px){.product-steps li{column-gap:12px}.product-steps h3{font-size:22px}.product-steps p{grid-column:1/-1}}

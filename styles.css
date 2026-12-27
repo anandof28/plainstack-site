@@ -142,3 +142,21 @@ details p+p{margin-top:0}details a{color:var(--accent)}
 .contact-form .form-status:empty{display:none}
 .contact-form .contact-honey{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 @media(max-width:760px){.connect{grid-template-columns:1fr;gap:16px}.contact-form{padding:14px}.contact-form .form-row{grid-template-columns:1fr}}
+
+/* Unified partnerships and contact section. */
+.partnership-contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(40px,5vw,76px)}
+.partnership-copy .lead{margin-top:14px;margin-bottom:22px;font-size:16px;max-width:none}
+.partnership-copy .focus section+section{margin-top:17px;padding-top:17px}
+.partnership-copy .focus h3{font-size:21px;margin-bottom:5px}
+.partnership-copy .focus p{font-size:15px;line-height:1.55}
+#collaboration .partnership-copy .focus .more{margin-top:8px;font-size:15px}
+.contact-panel{min-width:0;background:#fff;color:#122522;padding:clamp(16px,2.4vw,30px);border-radius:9px;scroll-margin-top:24px}
+.contact-panel h3{font-size:29px;line-height:1.1;margin:0 0 9px;color:#122522}
+.contact-panel address{font-size:17px;line-height:1.4;margin:0 0 17px;color:#285541;font-style:normal;overflow-wrap:anywhere}
+.contact-panel .contact-form{border:0;border-radius:0;padding:0;background:transparent}
+.contact-panel .contact-form .note,.contact-panel .contact-form .form-status{color:#43554f}
+.contact-panel a{color:#285541}
+.contact-panel a:hover{color:#122522;text-decoration:underline}
+.contact-panel :focus-visible{outline-color:#427453}
+@media(max-width:900px){.partnership-contact{grid-template-columns:minmax(0,1fr);gap:26px}.contact-panel{padding:20px}.partnership-copy .focus section+section{margin-top:14px;padding-top:14px}}
+@media(max-width:580px){.contact-panel{padding:14px}.contact-panel h3{font-size:25px}}

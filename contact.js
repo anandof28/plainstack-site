@@ -5,6 +5,13 @@
   if(!form) return;
   const status=form.querySelector('[role="status"]');
   const button=form.querySelector('button[type="submit"]');
+  const topic=form.querySelector('#contact-topic');
+  document.querySelectorAll('[data-contact-topic]').forEach(link=>{
+    link.addEventListener('click',()=>{
+      const value=link.dataset.contactTopic;
+      if(topic && Array.from(topic.options).some(option=>option.value===value)){topic.value=value;}
+    });
+  });
   let pending=false;
   form.addEventListener('submit', async event => {
     event.preventDefault();

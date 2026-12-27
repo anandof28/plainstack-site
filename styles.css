@@ -125,3 +125,17 @@ details p+p{margin-top:0}details a{color:var(--accent)}
 @media(max-width:580px){.catalog{grid-template-columns:1fr}.stage-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.stage-choices button{font-size:15px;padding:12px 5px 12px 8px}.areas{gap:28px 14px}.areas h3{font-size:18px}.areas p{font-size:15px}.areas svg{width:34px;height:34px}.areas{margin-block:30px}}
 @media(max-width:365px){.areas{grid-template-columns:1fr}.stage-choices button{font-size:14px}}
 @media print{.stage-choices{display:none}.stage-panels>div[hidden]{display:block}.catalog figure{break-inside:avoid}}
+
+/* Contact form */
+.connect{display:grid;grid-template-columns:1fr 1.25fr;align-items:start;gap:5%;}
+.connect address{font-size:clamp(19px,2vw,26px);margin-top:20px;font-style:normal;}
+.contact-form{display:grid;gap:16px;max-width:100%;padding:26px;border:1px solid var(--line);border-radius:8px;background:white;}
+.contact-form label{display:grid;gap:6px;color:#122522;font-size:15px;font-weight:600;}
+.contact-form input,.contact-form textarea,.contact-form select{display:block;width:100%;border-radius:5px;border:1px solid #aac0b2;background:#fff;font:inherit;padding:11px 12px;color:#122522;}
+.contact-form textarea{resize:vertical;min-height:125px;}
+.contact-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact-form button{display:inline-flex;justify-content:center;font:600 15px Arial;cursor:pointer;align-self:start;justify-self:start;}
+.contact-form button:disabled{opacity:.6;cursor:wait}
+.contact-form .note,.contact-form .form-status{font-size:14px;line-height:1.5}
+.contact-form .contact-honey{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:760px){.connect{grid-template-columns:1fr;gap:24px}.contact-form{padding:20px}.contact-form .form-row{grid-template-columns:1fr}}
